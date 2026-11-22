@@ -5,8 +5,8 @@ using RDKit molecular descriptors and polynomial ElasticNet regression tuned wit
 
 | Model | Notebook | Training database | Target | Trained model |
 |---|---|---|---|---|
-| Li extraction efficiency (QSPR) | `QSPR_Li.ipynb` | `Li_data.xlsx` (191 ILs, sheet `Sheet1`) | Li extraction efficiency (`ExtraPer`) | `Li-best_model.joblib` |
-| IPC-81 cytotoxicity (QSAR) | `QSAR_IPC81.ipynb` | `Eco1-mid.xlsx` (237 ILs, sheet `learn_regression`) | IPC-81 toxicity, modelled as pEC50 (`ExtraPer` column) | `Eco-best_model.joblib` |
+| Li extraction efficiency (QSPR) | `QSPR_Li.ipynb` | `Li_data.xlsx` (191 rows, sheet `Sheet1`) | Li extraction efficiency, % (`ExtraPer`) | `Li-best_model.joblib` |
+| IPC-81 cytotoxicity (QSAR) | `QSAR_IPC81.ipynb` | `Eco1-mid.xlsx` (237 rows, sheet `learn_regression`) | IPC-81 cytotoxicity, EC50-based value (`ExtraPer`; the notebook prints the equation as pEC50) | `Eco-best_model.joblib` |
 
 ## Repository contents
 
@@ -18,7 +18,7 @@ ionic-liquids-ml/
 ├── Eco1-mid.xlsx            # Training database for the IPC-81 model
 ├── Li-best_model.joblib     # Saved Li model (model + preprocessors + train/val/test split)
 ├── Eco-best_model.joblib    # Saved IPC-81 model (model + preprocessors + train/val/test split)
-├── requirements.txt         # Exact environment used (Python 3.6)
+├── requirements.txt         # Exact environment used (Python 3.6.13, Windows)
 ├── license_file.txt         # MIT License
 └── readme.md
 ```
@@ -31,7 +31,7 @@ Both Excel files share the same three columns:
 
 | Column | Content |
 |---|---|
-| `chemical_name` | IL name |
+| `chemical_name` | IL name (label only, not used by the models) |
 | `smiles` | SMILES of the IL (cation and anion) |
 | `ExtraPer` | Target value (Li extraction efficiency, or IPC-81 toxicity) |
 
@@ -57,7 +57,7 @@ Both Excel files share the same three columns:
 ## Quick start
 
 ```bash
-conda create -n ilml python=3.6
+conda create -n ilml python=3.6.13
 conda activate ilml
 pip install -r requirements.txt
 jupyter notebook
@@ -71,7 +71,7 @@ Open either notebook and run the cell. The program is interactive:
 
 Figures (parity plots, learning curve, feature importance vs. complexity, Williams plot) are written as PNG files next to the notebook.
 
-`requirements.txt` pins the Python 3.6 / scikit-learn 0.24.2 environment the models were trained in. Loading the `.joblib` files with a different scikit-learn version may fail or give different results.
+`requirements.txt` is the full environment the models were trained in (Python 3.6.13, scikit-learn 0.24.2, numpy 1.19.5, pandas 1.1.5, RDKit 2021.9.4, Optuna 3.0.6). Both `.joblib` files were saved with scikit-learn 0.24.2; loading them with another scikit-learn version may fail or give different results. The list was exported on Windows, so `pywin32`, `pywinpty` and `wincertstore` only install on Windows; remove those three lines on Linux or macOS. `adjustText` and `SQLAlchemy` are installed from source packages.
 
 ## Citation
 
