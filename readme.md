@@ -71,7 +71,7 @@ Open either notebook and run the cell. The program is interactive:
 
 Figures (parity plots, learning curve, feature importance vs. complexity, Williams plot) are written as PNG files next to the notebook.
 
-`requirements.txt` is the full environment the models were trained in (Python 3.6.13, scikit-learn 0.24.2, numpy 1.19.5, pandas 1.1.5, RDKit 2021.9.4, Optuna 3.0.6). Both `.joblib` files were saved with scikit-learn 0.24.2; loading them with another scikit-learn version may fail or give different results. The list was exported on Windows, so `pywin32`, `pywinpty` and `wincertstore` only install on Windows; remove those three lines on Linux or macOS. `adjustText` and `SQLAlchemy` are installed from source packages.
+`requirements.txt` lists every pip package of the conda environment the models were trained in (Python 3.6.13 on Windows 64-bit; key packages: scikit-learn 0.24.2, numpy 1.19.5, pandas 1.1.5, scipy 1.5.4, rdkit-pypi 2021.9.4, Optuna 3.0.6, joblib 1.1.1, matplotlib 3.3.4, seaborn 0.11.2, openpyxl 3.1.3). The base tools came from conda: pip 21.2.2, setuptools 58.0.4, wheel 0.37.1. Both `.joblib` files were saved with scikit-learn 0.24.2; loading them with another scikit-learn version may fail or give different results. The list was exported on Windows, so `pywin32`, `pywinpty` and `wincertstore` only install on Windows; remove those three lines on Linux or macOS. `adjustText` and `SQLAlchemy` are installed from source packages.
 
 ## Citation
 
